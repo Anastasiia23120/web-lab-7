@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 1 — Варіант 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 1 (Варіант 10)</h1>
+      <p class="subtitle">
+        Функція <code>sumOrMinus()</code>: сумує параметри, якщо їх кількість
+        парна, або віднімає від останнього до першого, якщо непарна.
+      </p>
+
+      <script>
+        function sumOrMinus(...numbers) {
+          if (numbers.length === 0) {
+            return 0;
+          }
+
+          if (numbers.length % 2 === 0) {
+            let sum = 0;
+            for (let i = 0; i < numbers.length; i++) {
+              sum += numbers[i];
+            }
+            return sum;
+          } else {
+            let result = numbers[numbers.length - 1];
+            for (let i = numbers.length - 2; i >= 0; i--) {
+              result -= numbers[i];
+            }
+            return result;
+          }
+        }
+
+        const res1 = sumOrMinus(1, 2, 3);
+        const res2 = sumOrMinus(2, 5, 8, 4);
+        const res3 = sumOrMinus(8, 1, 2);
+
+        console.log("sumOrMinus(1, 2, 3) =", res1);
+        console.log("sumOrMinus(2, 5, 8, 4) =", res2);
+        console.log("sumOrMinus(8, 1, 2) =", res3);
+
+        document.write(
+          `<div class="result-box"><strong>sumOrMinus(1, 2, 3)</strong> (3 параметри — непарна кількість: 3 - 2 - 1) = <strong>${res1}</strong></div>`,
+        );
+        document.write(
+          `<div class="result-box"><strong>sumOrMinus(2, 5, 8, 4)</strong> (4 параметри — парна кількість: 2 + 5 + 8 + 4) = <strong>${res2}</strong></div>`,
+        );
+        document.write(
+          `<div class="result-box"><strong>sumOrMinus(8, 1, 2)</strong> (3 параметри — непарна кількість: 2 - 1 - 8) = <strong>${res3}</strong></div>`,
+        );
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>

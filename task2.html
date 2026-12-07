@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 2 — Варіант 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 2 (Варіант 10)</h1>
+      <p class="subtitle">Обчислення факторіалу числа за допомогою рекурсії.</p>
+
+      <script>
+        function factorialRecursion(n) {
+          if (n < 0 || !Number.isInteger(n)) {
+            return "Некоректне значення (потрібне ціле невід'ємне число)";
+          }
+          if (n === 0 || n === 1) {
+            return 1;
+          }
+          return n * factorialRecursion(n - 1);
+        }
+
+        const testValues = [0, 1, 5, 7, 10];
+
+        for (let i = 0; i < testValues.length; i++) {
+          const num = testValues[i];
+          const fact = factorialRecursion(num);
+          console.log(`${num}! = ${fact}`);
+          document.write(
+            `<div class="result-box">Факторіал числа <strong>${num}</strong> (${num}!) = <strong>${fact}</strong></div>`,
+          );
+        }
+      </script>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>

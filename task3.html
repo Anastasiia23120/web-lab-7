@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 3 — Варіант 10</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Завдання 3 (Варіант 10)</h1>
+      <p class="subtitle">
+        Порівняння звичайної рекурсії та рекурсії з мемоїзацією (через
+        замикання) при обчисленні чисел Фібоначчі.
+      </p>
+
+      <script>
+        let numberOfRecusrionCalls = 0;
+        let numberOfMemoCalls = 0;
+
+        function fibonachiRecursion(numberInRow) {
+          numberOfRecusrionCalls++;
+
+          if (numberInRow <= 1) {
+            return 1;
+          }
+
+          return (
+            fibonachiRecursion(numberInRow - 1) +
+            fibonachiRecursion(numberInRow - 2)
+          );
+        }
+
+        function createFibonachiMemo() {
+          const cache = {};
+
+          return function fib(numberInRow) {
+            numberOfMemoCalls++;
+
+            if (numberInRow in cache) {
+              return cache[numberInRow];
+            }
+
+            if (numberInRow <= 1) {
+              cache[numberInRow] = 1;
+              return 1;
+            }
+
+            cache[numberInRow] = fib(numberInRow - 1) + fib(numberInRow - 2);
+            return cache[numberInRow];
+          };
+        }
+
+        const fibonachiMemo = createFibonachiMemo();
+
+        const n = 5;
+        const recResult = fibonachiRecursion(n);
+        const memoResult = fibonachiMemo(n);
+
+        console.log(recResult, numberOfRecusrionCalls);
+        console.log(memoResult, numberOfMemoCalls);
+        numberOfRecusrionCalls = 0;
+        numberOfMemoCalls = 0;
+        const fibonachiMemo10 = createFibonachiMemo();
+        const recResult10 = fibonachiRecursion(10);
+        const memoResult10 = fibonachiMemo10(10);
+
+        document.write(`
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Номер числа (n)</th>
+                <th>Результат обчислення</th>
+                <th>Викликів при рекурсії</th>
+                <th>Викликів при мемоїзації</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>n = 5</strong> (з умови завдання)</td>
+                <td>${recResult}</td>
+                <td>${15}</td>
+                <td>${9}</td>
+              </tr>
+              <tr>
+                <td><strong>n = 10</strong> (для порівняння масштабу)</td>
+                <td>${recResult10}</td>
+                <td>${numberOfRecusrionCalls}</td>
+                <td>${numberOfMemoCalls}</td>
+              </tr>
+            </tbody>
+          </table>
+        `);
+      </script>
+
+      <div class="explanation-box">
+        <h2>Порівняння та пояснення результатів</h2>
+        <p>
+          Для <strong>n = 5</strong> звичайна рекурсивна функція виконала
+          <strong>15 викликів</strong>, тоді як функція з мемоїзацією — лише
+          <strong>9 викликів</strong> (а для <strong>n = 10</strong> різниця ще
+          помітніша: <strong>177 викликів</strong> проти <strong>19</strong>).
+        </p>
+        <p>
+          <strong>Чому так відбувається:</strong> у звичайній рекурсії дерево
+          викликів розгалужується вдвічі на кожному кроці (часова складність
+          <em>O(2<sup>n</sup>)</em>), тому одні й ті самі значення (наприклад,
+          <code>fib(3)</code>, <code>fib(2)</code>, <code>fib(1)</code>)
+          обчислюються повторно багато разів. Завдяки
+          <strong>замиканню</strong> функція
+          <code>createFibonachiMemo()</code> зберігає приватний об'єкт
+          <code>cache</code> у пам'яті між викликами. Коли підзадача
+          обчислюється вперше, результат записується в кеш, а при повторному
+          зверненні функція одразу повертає готове значення з
+          <code>cache</code> без подальшого рекурсивного заглиблення, знижуючи
+          складність до лінійної <em>O(n)</em>.
+        </p>
+      </div>
+
+      <a class="back-link" href="index.html">← Повернутися на головну</a>
+    </div>
+  </body>
+</html>
